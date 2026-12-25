@@ -1,0 +1,58 @@
+--------- beginning of main
+12-25 21:10:31.194  3219  3459 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-25 21:10:31.665  3219  3219 D Capacitor: Starting BridgeActivity
+12-25 21:10:31.718  3219  3219 D Capacitor: Registering plugin instance: CapacitorCookies
+12-25 21:10:31.741  3219  3219 D Capacitor: Registering plugin instance: WebView
+12-25 21:10:31.742  3219  3219 D Capacitor: Registering plugin instance: CapacitorHttp
+12-25 21:10:31.753  3219  3219 D Capacitor: Registering plugin instance: App
+12-25 21:10:31.820  3219  3219 W Capacitor: Unable to read file at path public/plugins
+12-25 21:10:31.836  3219  3219 D Capacitor: Loading app at https://localhost
+12-25 21:10:32.160  3219  3219 D Capacitor: App started
+12-25 21:10:32.166  3219  3219 D Capacitor: App resumed
+12-25 21:10:32.383  3219  3473 D Capacitor: Handling local request: https://localhost/
+12-25 21:10:32.915  3219  3459 D Capacitor: Handling local request: https://localhost/assets/index-BLaH5xHO.js
+12-25 21:10:32.917  3219  3470 D Capacitor: Handling local request: https://localhost/assets/index-CGGkWAWb.css
+12-25 21:10:33.760  3219  3219 V Capacitor: callback: 25218929, pluginId: App, methodName: addListener, methodData: {"eventName":"backButton"}
+12-25 21:10:33.823  3219  3459 D Capacitor: Handling local request: https://localhost/strategic-map-v17/world-dominion-map.html
+12-25 21:10:34.010  3219  3459 D Capacitor: Handling local request: https://localhost/data/countries.json
+12-25 21:10:34.015  3219  3470 D Capacitor: Handling local request: https://localhost/data/electoral.json
+12-25 21:10:34.047  3219  3473 D Capacitor: Handling local request: https://localhost/icons/favicon.svg
+12-25 21:10:55.469  3219  3459 D Capacitor: Handling local request: https://localhost/data/divisions/DZ.json
+12-25 21:10:55.470  3219  3461 D Capacitor: Handling local request: https://localhost/data/cities/DZ.json
+12-25 21:10:57.995  3219  3459 D Capacitor: Handling local request: https://localhost/data/baselines.json
+12-25 21:11:01.911  3219  3459 D Capacitor: Handling local request: https://localhost/data/currencies.json
+12-25 21:11:02.695  3219  3459 D Capacitor: Handling local request: https://localhost/data/energy.json
+12-25 21:11:04.586  3219  3459 D Capacitor: Handling local request: https://localhost/data/reserves.json
+12-25 21:11:05.189  3219  3459 D Capacitor: Handling local request: https://localhost/data/resource-scenarios.json
+12-25 21:11:06.030  3219  3459 D Capacitor: Handling local request: https://localhost/data/demographics.json
+12-25 21:11:26.567  3219  3219 W Capacitor/Console: File:  - Line 2 - Msg: Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
+12-25 21:11:27.108  3219  3461 D Capacitor: Handling local request: https://localhost/data/cities/TD.json
+12-25 21:11:27.109  3219  3459 D Capacitor: Handling local request: https://localhost/data/divisions/TD.json
+12-25 21:11:31.741  3219  3459 D Capacitor: Handling local request: https://localhost/data/divisions/EG.json
+12-25 21:11:31.741  3219  3461 D Capacitor: Handling local request: https://localhost/data/cities/EG.json
+12-25 21:11:31.742  3219  3470 D Capacitor: Handling local request: https://localhost/assets/eg-BIzzVp3n.svg
+12-25 21:11:36.849  3219  3459 D Capacitor: Handling local request: https://localhost/data/divisions/NG.json
+12-25 21:11:36.854  3219  3459 D Capacitor: Handling local request: https://localhost/data/cities/NG.json
+12-25 21:12:06.913  3219  3459 D Capacitor: Handling local request: https://localhost/assets/br-DaE4AJQY.svg
+12-25 21:12:14.200  3219  3459 D Capacitor: Handling local request: https://localhost/icons/favicon.svg
+12-25 21:12:15.801  5041  5089 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-25 21:12:15.831  5041  5085 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-25 21:12:15.833  5041  5084 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.worlddominion.sandbox/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+12-25 21:12:15.833  5041  5084 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-25 21:12:15.919  5041  5041 D Capacitor: Starting BridgeActivity
+12-25 21:12:15.972  5041  5041 D Capacitor: Registering plugin instance: CapacitorCookies
+12-25 21:12:15.979  5041  5041 D Capacitor: Registering plugin instance: WebView
+12-25 21:12:15.989  5041  5041 D Capacitor: Registering plugin instance: CapacitorHttp
+12-25 21:12:15.993  5041  5041 D Capacitor: Registering plugin instance: App
+12-25 21:12:16.060  5041  5041 W Capacitor: Unable to read file at path public/plugins
+12-25 21:12:16.071  5041  5041 D Capacitor: Loading app at https://localhost
+12-25 21:12:16.130  5041  5041 D Capacitor: App started
+12-25 21:12:16.176  5041  5041 D Capacitor: App resumed
+12-25 21:12:16.300  5041  5086 D Capacitor: Handling local request: https://localhost/
+12-25 21:12:16.845  5041  5084 D Capacitor: Handling local request: https://localhost/assets/index-BLaH5xHO.js
+12-25 21:12:16.860  5041  5085 D Capacitor: Handling local request: https://localhost/assets/index-CGGkWAWb.css
+12-25 21:12:17.206  5041  5041 V Capacitor: callback: 29770481, pluginId: App, methodName: addListener, methodData: {"eventName":"backButton"}
+12-25 21:12:17.219  5041  5084 D Capacitor: Handling local request: https://localhost/strategic-map-v17/world-dominion-map.html
+12-25 21:12:17.240  5041  5086 D Capacitor: Handling local request: https://localhost/data/countries.json
+12-25 21:12:17.242  5041  5085 D Capacitor: Handling local request: https://localhost/data/electoral.json
+12-25 21:12:17.244  5041  5089 D Capacitor: Handling local request: https://localhost/icons/favicon.svg

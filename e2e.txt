@@ -1,0 +1,31 @@
+PASS launch with network off, Arabic RTL
+INFO map painted 100% land after 4s
+PASS V17 is the main map and paints land
+PASS choose Algeria
+INFO tap 785,1345: map says "مدينة: فايا لارجو (Faya Largeau) — Tibesti Est، بيد تشاد", game received TCD
+INFO tap 975,1180: map says "مدينة: شبين الكوم (Shibin el Kom) — Tamya، بيد مصر", game received TCD,EGY
+INFO tap 630,1470: map says "مدينة: دوتس (Dutse) — Ikara، بيد نيجيريا", game received TCD,EGY,NGA
+INFO taps selected: تشاد | مصر | نيجيريا
+PASS tapping the map selects a country
+PASS section نظرة عامة
+PASS section الحكومة
+PASS section الاقتصاد
+PASS section السكان
+PASS section الجيش
+PASS section الدبلوماسية
+PASS section الاستخبارات
+PASS section الموارد
+PASS section البنية التحتية
+PASS section التقنية
+PASS section التجارة
+PASS section العلاقات الخارجية
+PASS section الإحصاءات الوطنية
+PASS section الأحداث
+PASS section الإعدادات
+PASS save game
+PASS save survives app restart
+PASS back button closes the panel
+PASS process still alive, no crash
+
+Page errors (0):
+

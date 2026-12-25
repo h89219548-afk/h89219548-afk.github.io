@@ -1,0 +1,15 @@
+
+> world-dominion@1.2.0-rc.0 data
+> node scripts/fetch-data.mjs
+
+download ne_50m_admin_0_countries.geojson
+download ne_10m_admin_1_states_provinces.geojson
+download countryInfo.txt
+download cities15000.zip
+{
+  unmatchedCountries: 6,
+  unmatchedDivisions: 1143,
+  rejectedCities: 21,
+  countriesWithGeometry: 236,
+  cities: 34281
+}

@@ -1,0 +1,8 @@
+PASS install
+PASS typecheck
+PASS test
+PASS data
+PASS web
+PASS cap-add
+PASS cap-sync
+PASS gradle assembleDebug
