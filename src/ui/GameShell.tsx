@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useReducer, useRef, useState, useSyncExternalStore, type PointerEvent, type ReactNode } from 'react';
+import { useCallback, useEffect, useReducer, useRef, useState, type PointerEvent, type ReactNode } from 'react';
 import { CountryFlag } from '../components/common/CountryFlag';
 import { Icon } from '../components/common/Icon';
 import { ConfirmDialog } from '../components/country/ConfirmDialog';
@@ -306,6 +306,7 @@ export function GameShell({ geography, engine, active, selection, saves, clock, 
       </nav>}
 
 
+      {pending && <ConfirmDialog country={pending} onConfirm={confirm} onCancel={() => setPendingId(undefined)} />}
     </div>
   );
 }
