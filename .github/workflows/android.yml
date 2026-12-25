@@ -24,9 +24,9 @@ jobs:
           mkdir -p results
           step() { local name=$1; shift; echo "== $name"; if "$@" 2>&1 | tee results/$name.log; then echo "PASS $name" >> results/build.txt; else echo "FAIL $name" >> results/build.txt; return 1; fi; }
           step install npm install --no-audit --no-fund
-          node scripts/fetch-demographics.mjs || true
           step typecheck npm run typecheck
           step test npx vitest run
+          node scripts/fetch-demographics.mjs || true
           step data npm run data
           step web npm run android:web
           step cap-add npx cap add android

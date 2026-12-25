@@ -73,6 +73,7 @@ export class DiplomacySystem implements GameSystem {
   resetState() { this.relations = {}; this.notices = []; this.countries = []; this.policies = {}; this.actions = []; this.negotiations = []; this.treaties = []; this.alliances = []; this.organizations = []; this.sanctions = []; this.disputes = []; this.aid = []; this.missions = []; this.aiDecisions = []; this.playerCountryId = null; this.day = 0; this.sequence = 0; this.changed(); }
 
   initializeCountries(ids: string[], date = 'scenario-baseline') {
+    trade.blocked = (a, b) => this.sanctioned(a, b);
     this.countries = [...new Set(ids.filter(Boolean))].sort();
     for (const id of this.countries) this.policies[id] ??= this.makePolicy(id);
     // Relationships are materialized lazily to avoid a dense N² table at startup.
