@@ -29,10 +29,13 @@ async function connect() {
       ws.onmessage = (e) => {
         const m = JSON.parse(e.data);
         if (m.id) return waiting.get(m.id)?.(m);
+        // A native prompt would block the page; dismiss it and record that it happened.
+        if (m.method === 'Page.javascriptDialogOpening') { report.push(`INFO dialog dismissed: ${m.params.message}`); send('Page.handleJavaScriptDialog', { accept: false }); }
         if (m.method === 'Runtime.exceptionThrown') errors.push(m.params.exceptionDetails.exception?.description ?? m.params.exceptionDetails.text);
         if (m.method === 'Runtime.consoleAPICalled' && m.params.type === 'error') errors.push(m.params.args.map((a) => a.value ?? a.description).join(' '));
       };
       await send('Runtime.enable');
+      await send('Page.enable');
       return;
     } catch { /* app still starting */ }
   }
@@ -105,7 +108,7 @@ await step('tapping the map selects a country', async () => {
   shot('map-algeria');
   need(await land() >= 10, 'map blank after focusing Algeria');
   const names = [];
-  for (const [fx, fy] of [[0.5, 0.5], [0.5, 0.9], [0.9, 0.5]]) {
+  for (const [fx, fy] of [[0.5, 0.5], [0.5, 0.68], [0.75, 0.55]]) {
     await tap(fx, fy); await sleep(3000);
     await clickText('.shell__bottom button', 'الدولة'); await sleep(1000);
     names.push(await countryTitle());
