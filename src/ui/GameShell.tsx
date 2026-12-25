@@ -93,7 +93,7 @@ export function GameShell({ geography, engine, active, selection, saves, clock, 
       lastMapSyncAt = event.data.sentAt;
       const entities = [...geography.view('country').all(), ...geography.view('territory').all(), ...geography.view('division').all()];
       const known = new Set(entities.map(x => x.id));
-      const byIso = new Map(entities.filter(x => x.iso2).map(x => [x.iso2!, x.id]));
+      const byIso = new Map(entities.flatMap(x => 'iso2' in x && x.iso2 ? [[x.iso2, x.id] as const] : []));
       const owners: Record<string, string> = { ...territory.saveState().owners };
       for (const [id, owner] of Object.entries(event.data.owners)) if (known.has(id) && typeof owner === 'string' && known.has(owner) && id !== owner) owners[id] = owner;
       if (event.data.countryOwners && typeof event.data.countryOwners === 'object') for (const [iso, ownerIso] of Object.entries(event.data.countryOwners)) { const id = byIso.get(iso), owner = typeof ownerIso === 'string' ? byIso.get(ownerIso) : undefined; if (id && owner && id !== owner) owners[id] = owner; }

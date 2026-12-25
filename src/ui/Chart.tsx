@@ -22,7 +22,7 @@ export function Chart({ title, dates, series, ratio }: { title: string; dates: s
     <figure className="chart">
       <figcaption><span>{tr(title)}</span><bdi>{shown.date.slice(0, 7)}</bdi></figcaption>
       <div className="chart__legend">{series.map((s, k) => <span key={s.label} style={{ color: s.color ?? COLORS[k] }}>{tr(s.label)} <b dir="ltr">{fmt(shown.v[k] as number)}</b></span>)}</div>
-      <svg viewBox="0 0 300 80" preserveAspectRatio="none" role="img" aria-label={tr(title)} dir="ltr"
+      <svg viewBox="0 0 300 80" preserveAspectRatio="none" role="img" aria-label={tr(title)} {...{ dir: 'ltr' }}
         onPointerMove={(e) => { const box = e.currentTarget.getBoundingClientRect(); setAt(Math.max(0, Math.min(rows.length - 1, Math.round(((e.clientX - box.left) / box.width) * (rows.length - 1))))); }}
         onPointerLeave={() => setAt(undefined)}>
         <path d="M0 5H300M0 40H300M0 75H300" stroke="var(--line)" vectorEffect="non-scaling-stroke" fill="none" />
