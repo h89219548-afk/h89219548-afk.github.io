@@ -53,6 +53,9 @@ const type = (selector, value) => js(`(() => { const i = document.querySelector(
   Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(i, ${JSON.stringify(value)}); i.dispatchEvent(new Event('input', { bubbles: true })); return true; })()`);
 const start = () => sh(`adb shell am start -W -n ${APP}/.MainActivity`);
 
+// The emulator's own launcher can hang and cover the game with a system dialog.
+sh('adb shell settings put global hide_error_dialogs 1');
+sh('adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS');
 sh('adb shell svc wifi disable'); sh('adb shell svc data disable');
 sh('adb logcat -c');
 start();

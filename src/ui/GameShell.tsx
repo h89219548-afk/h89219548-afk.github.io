@@ -248,7 +248,8 @@ export function GameShell({ geography, engine, active, selection, saves, clock, 
         <button onClick={() => engine.toggle()} aria-label={tr(clock.paused ? 'استئناف' : 'إيقاف مؤقت')}><Icon name={clock.paused ? 'play' : 'pause'} /></button>
         {!mobile && playerId && <StatStrip countryId={playerId} speeds={engine.config.clock.speeds} speed={clock.speed} onSpeed={(s) => engine.setSpeed(s)} />}
         {mobile && <select aria-label={tr('سرعة اللعبة')} value={clock.speed} onChange={(e) => engine.setSpeed(Number(e.target.value))}>{engine.config.clock.speeds.map((s) => <option key={s} value={s}>×{s}</option>)}</select>}
-        <button onClick={() => setStrategicMapOpen(true)} title={tr('خريطة WORLD DOMINION V17')} aria-label={tr('فتح الخريطة الاستراتيجية')}><Icon name="globe" /> <span className="strategic-map-button-label">{tr('الخريطة الاستراتيجية')}</span></button>\n        <button onClick={toggle} aria-label={next === 'EN' ? 'English' : 'العربية'}>{next}</button>
+        <button onClick={() => setStrategicMapOpen(true)} title={tr('خريطة WORLD DOMINION V17')} aria-label={tr('فتح الخريطة الاستراتيجية')}><Icon name="globe" /> <span className="strategic-map-button-label">{tr('الخريطة الاستراتيجية')}</span></button>
+        <button onClick={toggle} aria-label={next === 'EN' ? 'English' : 'العربية'}>{next}</button>
         {!mobile && <button onClick={() => dispatch({ type: 'toggleInfo' })} aria-pressed={layout.info} aria-label={tr('لوحة الدولة')}><Icon name="info" /></button>}
       </header>
 
