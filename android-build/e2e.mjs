@@ -64,10 +64,26 @@ await step('launch with network off, Arabic RTL', async () => {
   need(await until(`!!document.querySelector('.shell')`), 'game shell did not render');
   need(await js(`document.documentElement.dir === 'rtl' && document.documentElement.lang === 'ar'`), 'not Arabic RTL');
 });
-await step('offline map ready', async () => {
-  need(await until(`!!document.querySelector('canvas') && !document.body.innerText.includes('جارٍ تحميل الخريطة')`, 120), 'map did not become ready');
-  need(!(await js(`document.body.innerText.includes('تعذّر تحميل')`)), 'load error shown');
-  await sleep(8000);
+const mapDoc = `document.querySelector('.shell__map')?.contentDocument`;
+// Share of the map canvas that is not the sea colour: proves land is painted.
+const land = () => js(`(() => { const c = ${mapDoc}?.querySelector('canvas'); if (!c || !c.width) return 0;
+  const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let land = 0, all = 0;
+  for (let i = 0; i < d.length; i += 4 * 97) { all++; if (Math.abs(d[i] - 10) + Math.abs(d[i + 1] - 18) + Math.abs(d[i + 2] - 34) > 24) land++; }
+  return Math.round(100 * land / all); })()`);
+const tap = async (fx, fy) => {
+  const p = await js(`(() => { const f = document.querySelector('.shell__map').getBoundingClientRect(), r = ${mapDoc}.querySelector('main').getBoundingClientRect();
+    return { x: f.left + r.left + r.width * ${fx}, y: f.top + r.top + r.height * ${fy} }; })()`);
+  await send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [p] });
+  await send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+};
+const countryTitle = () => js(`document.querySelector('.countries h2')?.innerText.trim() ?? ''`);
+await step('V17 is the main map and paints land', async () => {
+  const started = Date.now();
+  let share = 0;
+  while (share < 10 && Date.now() - started < 150000) { await sleep(3000); share = await land(); }
+  report.push(`INFO map painted ${share}% land after ${Math.round((Date.now() - started) / 1000)}s`);
+  need(share >= 10, 'land not painted');
+  need(await js(`!document.querySelector('.maplibregl-map, .strategic-map-overlay, .shell__top button[title*="V17"]')`), 'old map or extra button still present');
 });
 await step('choose Algeria', async () => {
   await clickText('.shell__bottom button', 'الدولة');
@@ -82,6 +98,21 @@ await step('choose Algeria', async () => {
   await clickText('.overlay button', 'تأكيد');
   need(await until(`!document.querySelector('.overlay') && document.querySelector('.shell__top strong').innerText.length > 0`), 'country not taken');
   await sleep(5000);
+});
+await step('tapping the map selects a country', async () => {
+  await clickText('.shell__bottom button', 'الخريطة');
+  await sleep(20000);
+  shot('map-algeria');
+  need(await land() >= 10, 'map blank after focusing Algeria');
+  const names = [];
+  for (const [fx, fy] of [[0.5, 0.5], [0.5, 0.9], [0.9, 0.5]]) {
+    await tap(fx, fy); await sleep(3000);
+    await clickText('.shell__bottom button', 'الدولة'); await sleep(1000);
+    names.push(await countryTitle());
+    await clickText('.shell__bottom button', 'الخريطة'); await sleep(1000);
+  }
+  report.push(`INFO taps selected: ${names.join(' | ')}`);
+  need(new Set(names).size > 1, 'taps did not change the selected country');
 });
 for (const label of ['نظرة عامة', 'الحكومة', 'الاقتصاد', 'السكان', 'الجيش', 'الدبلوماسية', 'الاستخبارات', 'الموارد', 'البنية التحتية', 'التقنية', 'التجارة', 'العلاقات الخارجية', 'الإحصاءات الوطنية', 'الأحداث', 'الإعدادات']) {
   await step(`section ${label}`, async () => {
@@ -109,23 +140,6 @@ await step('save survives app restart', async () => {
 await step('back button closes the panel', async () => {
   sh('adb shell input keyevent 4');
   need(await until(`!document.querySelector('.shell__sheet:not(.shell__sheet--collapsed)')`, 15), 'panel still open');
-});
-await step('strategic map V17 opens offline', async () => {
-  await js(`document.querySelector('.shell__top button[title*="V17"]').click()`);
-  need(await until(`!!document.querySelector('.strategic-map-overlay iframe')?.contentDocument?.querySelector('canvas, svg')`, 90), 'V17 did not draw');
-});
-await step('V17 paints the land', async () => {
-  // Share of the canvas that is not the sea colour, sampled over time: proves the land is actually painted.
-  const land = () => js(`(() => { const w = document.querySelector('.strategic-map-overlay iframe').contentWindow, c = w.document.querySelector('canvas');
-    const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let land = 0, all = 0;
-    for (let i = 0; i < d.length; i += 4 * 97) { all++; if (Math.abs(d[i] - 10) + Math.abs(d[i + 1] - 18) + Math.abs(d[i + 2] - 34) > 24) land++; }
-    return Math.round(100 * land / all); })()`);
-  const samples = [];
-  for (const wait of [10, 30, 60]) { await sleep(wait * 1000); samples.push(await land()); shot(`v17-${samples.length}`); }
-  await js(`document.querySelector('.strategic-map-overlay iframe').contentDocument.querySelector('#zi').click()`);
-  await sleep(15000); samples.push(await land()); shot('v17-zoomed');
-  report.push(`INFO V17 land pixels % at 10s, 40s, 100s, after zoom: ${samples.join(', ')}`);
-  need(samples.at(-2) >= 10, `land not painted (${samples.join(', ')})`);
 });
 await step('process still alive, no crash', async () => {
   need(sh(`adb shell pidof ${APP}`).trim(), 'app process gone');

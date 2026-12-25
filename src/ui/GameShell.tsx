@@ -1,4 +1,4 @@
-import { lazy, Suspense, useCallback, useEffect, useReducer, useRef, useState, useSyncExternalStore, type PointerEvent, type ReactNode } from 'react';
+import { useCallback, useEffect, useReducer, useRef, useState, useSyncExternalStore, type PointerEvent, type ReactNode } from 'react';
 import { CountryFlag } from '../components/common/CountryFlag';
 import { Icon } from '../components/common/Icon';
 import { ConfirmDialog } from '../components/country/ConfirmDialog';
@@ -18,8 +18,6 @@ import type { GeoRepository } from '../geography';
 import { loadCountries, loadDivisions } from '../geography/countryData';
 import { useLang } from '../i18n';
 import { CountryPanel } from '../map/components/CountryPanel';
-import { MapController } from '../map/MapController';
-import { resolveMapConfig } from '../map/MapConfiguration';
 import { displayName } from '../map/MapDataAdapter';
 import { chronicle } from '../systems/chronicle/ChronicleSystem';
 import { economy } from '../systems/economy/EconomySystem';
@@ -43,7 +41,6 @@ import { SECTIONS, type SectionId } from './sections/list';
 import { useSystems } from './store';
 import { MOBILE, useMedia } from './useMedia';
 
-const WorldMap = lazy(() => import('../map/components/WorldMap'));
 
 interface Props {
   geography: GeoRepository; engine: Engine; active: ActiveCountryManager; selection: CountrySelectionManager; saves: SaveManager;
@@ -52,15 +49,11 @@ interface Props {
 type Sheet = 'menu' | 'section' | 'country' | 'events';
 
 export function GameShell({ geography, engine, active, selection, saves, clock, player }: Props) {
-  const { tr, next, toggle } = useLang();
+  const { tr, lang, next, toggle } = useLang();
   useSystems('chronicle');
   const mobile = useMedia(MOBILE);
-  const root = useRef<HTMLDivElement>(null);
-  const [config] = useState(() => resolveMapConfig({ VITE_MAP_STYLE_URL: import.meta.env.VITE_MAP_STYLE_URL }));
-  const [controller] = useState(() => new MapController(config, geography));
-  const map = useSyncExternalStore(controller.subscribe, controller.getSnapshot, controller.getSnapshot);
-  // Stable identity: CountryPanel reloads its data whenever this callback changes.
-  const refreshMap = useCallback(() => controller.refresh(), [controller]);
+  const [selectedId, setSelectedId] = useState<string>();
+  const onCountriesLoaded = useCallback(() => {}, []);
   const [layout, dispatch] = useReducer(
     (s: Parameters<typeof panels>[0], a: Parameters<typeof panels>[1]) => panels(s, a, typeof window === 'undefined' ? 1920 : window.innerWidth),
     { nav: typeof window === 'undefined' || window.innerWidth >= 1280, info: false, events: false, section: null },
@@ -70,10 +63,18 @@ export function GameShell({ geography, engine, active, selection, saves, clock, 
   const [eventsHeight, setEventsHeight] = useState(240);
   const [pendingId, setPendingId] = useState<string>();
   const [notice, setNotice] = useState('');
-  const [strategicMapOpen, setStrategicMapOpen] = useState(false);
+  const [mapLoads, setMapLoads] = useState(0);
   const strategicMapFrame = useRef<HTMLIFrameElement>(null);
+  const [loaded, setLoaded] = useState<'loading' | 'ready' | 'error'>('loading');
   useEffect(() => {
-    if (!strategicMapOpen) return;
+    const onReady = (event: MessageEvent) => {
+      if (event.origin === window.location.origin && event.source === strategicMapFrame.current?.contentWindow && event.data?.type === 'WD_MAP_LOADED') setMapLoads((n) => n + 1);
+    };
+    window.addEventListener('message', onReady);
+    return () => window.removeEventListener('message', onReady);
+  }, []);
+  useEffect(() => {
+    if (!mapLoads || loaded !== 'ready') return;
     const frame = strategicMapFrame.current;
     let lastMapSyncAt = 0;
     const sendSnapshot = () => frame?.contentWindow?.postMessage({ type: 'WD_GAME_SYNC', version: 1, sentAt: Date.now(),
@@ -89,14 +90,22 @@ export function GameShell({ geography, engine, active, selection, saves, clock, 
         infrastructureLevels: Object.fromEntries([...geography.view('country').all(), ...geography.view('territory').all()].map(c => [c.id, Object.fromEntries(['roads','rail','ports','airports','power','industrial','urban'].map(k => [k,development.level(c.id,k)]))])) },
     }, window.location.origin);
     const onMessage = (event: MessageEvent) => {
+      if (event.origin === window.location.origin && event.source === frame?.contentWindow && event.data?.type === 'WD_MAP_SELECT') {
+        const id = `country:${String(event.data.code)}`;
+        if (geography.getById(id)) setSelectedId(id);
+        return;
+      }
       if (event.origin !== window.location.origin || event.source !== frame?.contentWindow || event.data?.type !== 'WD_MAP_SYNC' || event.data?.version !== 1 || !Number.isFinite(event.data.sentAt) || event.data.sentAt <= lastMapSyncAt || !event.data.owners || typeof event.data.owners !== 'object') return;
       lastMapSyncAt = event.data.sentAt;
       const entities = [...geography.view('country').all(), ...geography.view('territory').all(), ...geography.view('division').all()];
       const known = new Set(entities.map(x => x.id));
-      const byIso = new Map(entities.flatMap(x => 'iso2' in x && x.iso2 ? [[x.iso2, x.id] as const] : []));
+      // The map names countries by their 3-letter code.
+      const byIso = new Map(entities.map(x => [x.id.split(':')[1]!, x.id]));
       const owners: Record<string, string> = { ...territory.saveState().owners };
       for (const [id, owner] of Object.entries(event.data.owners)) if (known.has(id) && typeof owner === 'string' && known.has(owner) && id !== owner) owners[id] = owner;
       if (event.data.countryOwners && typeof event.data.countryOwners === 'object') for (const [iso, ownerIso] of Object.entries(event.data.countryOwners)) { const id = byIso.get(iso), owner = typeof ownerIso === 'string' ? byIso.get(ownerIso) : undefined; if (id && owner && id !== owner) owners[id] = owner; }
+      const current = territory.saveState().owners;
+      if (Object.keys(owners).length === Object.keys(current).length && Object.entries(owners).every(([id, owner]) => current[id] === owner)) return;
       try {
         territory.loadState({ version: 1, owners, log: territory.events() });
         // The game simulation is authoritative for economy, military, diplomacy,
@@ -111,12 +120,10 @@ export function GameShell({ geography, engine, active, selection, saves, clock, 
     window.addEventListener('message', onMessage);
     const timer = window.setTimeout(sendSnapshot, 350);
     return () => { window.clearTimeout(timer); window.removeEventListener('message', onMessage); };
-  }, [strategicMapOpen, geography, player.activeCountryId, engine, economy, chronicle]);
-  const [loaded, setLoaded] = useState<'loading' | 'ready' | 'error'>('loading');
+  }, [mapLoads, loaded, geography, player.activeCountryId, engine]);
   const [, bump] = useState(0);
 
   const playerId = player.activeCountryId;
-  const selectedId = map.selection?.id;
   const section = layout.section as SectionId | null;
   const nameOf = (id: string) => { const c = geography.getById(id); return c ? displayName(c) : id; };
   const title = useEntryTitle(nameOf);
@@ -138,12 +145,24 @@ export function GameShell({ geography, engine, active, selection, saves, clock, 
     selection.inspect(selectedId);
     if (!selectedId) return;
     dispatch({ type: 'select' });
-    setSheet('country');
-    setSnap((s) => (s === 'collapsed' ? 'half' : s));
-  }, [selectedId, selection]);
+    // Before a country is chosen, a tap on the map opens its card with the choose button.
+    if (!player.activeCountryId) {
+      setSheet('country');
+      setSnap((s) => (s === 'collapsed' ? 'half' : s));
+    }
+  }, [selectedId, selection, player.activeCountryId]);
+
+  const showOnMap = useCallback((id: string) => {
+    const entity = geography.getById(id);
+    if (!entity) return;
+    const countryId = entity.type === 'city' || entity.type === 'division' ? entity.countryId : entity.id;
+    strategicMapFrame.current?.contentWindow?.postMessage({ type: 'WD_GAME_FOCUS', version: 1, code: countryId.split(':')[1] }, window.location.origin);
+  }, [geography]);
+  // A newly loaded map (or a loaded save) centres on the player's country.
+  useEffect(() => { if (playerId && mapLoads) showOnMap(playerId); }, [playerId, mapLoads, showOnMap]);
 
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') { dispatch({ type: 'closeSection' }); setSnap('collapsed'); setStrategicMapOpen(false); setPendingId(undefined); } };
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') { dispatch({ type: 'closeSection' }); setSnap('collapsed'); setPendingId(undefined); } };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, []);
@@ -157,12 +176,8 @@ export function GameShell({ geography, engine, active, selection, saves, clock, 
   }, [geography, iso2]);
 
   const open = (id: SectionId) => { dispatch({ type: 'open', section: id }); setSheet('section'); setSnap((s) => (s === 'collapsed' ? 'half' : s)); };
-  const focus = (id: string) => { controller.focus(id); if (mobile) setSnap('collapsed'); };
-  const toggleFullscreen = () => {
-    if (document.fullscreenElement) void document.exitFullscreen();
-    else void root.current?.requestFullscreen?.().catch(() => {});
-  };
-
+  const pick = (id: string) => { setSelectedId(id); showOnMap(id); };
+  const focus = (id: string) => { pick(id); if (mobile) setSnap('collapsed'); };
   const choose = (id: string) => {
     try { selection.select(id); setPendingId(selection.id ?? undefined); } catch { setNotice('تعذّر اختيار هذه الدولة'); }
   };
@@ -182,7 +197,7 @@ export function GameShell({ geography, engine, active, selection, saves, clock, 
     const { data, recovered } = await saves.load(id);
     initPolitics();
     selection.inspect(data.selectedCountryId ?? undefined);
-    if (data.selectedCountryId) controller.focus(data.selectedCountryId);
+    if (data.selectedCountryId) pick(data.selectedCountryId);
     return recovered ? 'الملف تالف؛ تم استرجاع النسخة الاحتياطية' : 'تم التحميل';
   };
   const savedName = (saved: string) => { const id = activeCountryIdFromSerialized(saved); return id ? nameOf(id) : tr('لم تُحدد دولة'); };
@@ -228,7 +243,7 @@ export function GameShell({ geography, engine, active, selection, saves, clock, 
     <div className="country">{content()}</div>
   </div>;
 
-  const country = <CountryPanel repository={geography} selectedId={selectedId ?? playerId ?? undefined} playerId={playerId} onSelect={focus} onLoaded={refreshMap} onChoose={choose} />;
+  const country = <CountryPanel repository={geography} selectedId={selectedId ?? playerId ?? undefined} playerId={playerId} onSelect={pick} onLoaded={onCountriesLoaded} onChoose={choose} />;
   const unread = chronicle.unread;
   const latest = chronicle.all()[0];
   const pending = pendingId ? geography.getById(pendingId) : undefined;
@@ -241,14 +256,13 @@ export function GameShell({ geography, engine, active, selection, saves, clock, 
   );
 
   return (
-    <div ref={root} className={`shell ${mobile ? 'shell--mobile' : `${layout.nav ? 'shell--nav' : ''} ${layout.info ? 'shell--info' : ''} ${section ? 'shell--section' : ''}`}`}>
+    <div className={`shell ${mobile ? 'shell--mobile' : `${layout.nav ? 'shell--nav' : ''} ${layout.info ? 'shell--info' : ''} ${section ? 'shell--section' : ''}`}`}>
       <header className="shell__top">
         <strong>{home ? <><CountryFlag code={flagOf(home)} name={displayName(home)} /> {displayName(home)}</> : <bdi>{gameConfig.title}</bdi>}</strong>
         <time dir="ltr">{clock.date}</time>
         <button onClick={() => engine.toggle()} aria-label={tr(clock.paused ? 'استئناف' : 'إيقاف مؤقت')}><Icon name={clock.paused ? 'play' : 'pause'} /></button>
         {!mobile && playerId && <StatStrip countryId={playerId} speeds={engine.config.clock.speeds} speed={clock.speed} onSpeed={(s) => engine.setSpeed(s)} />}
         {mobile && <select aria-label={tr('سرعة اللعبة')} value={clock.speed} onChange={(e) => engine.setSpeed(Number(e.target.value))}>{engine.config.clock.speeds.map((s) => <option key={s} value={s}>×{s}</option>)}</select>}
-        <button onClick={() => setStrategicMapOpen(true)} title={tr('خريطة WORLD DOMINION V17')} aria-label={tr('فتح الخريطة الاستراتيجية')}><Icon name="globe" /> <span className="strategic-map-button-label">{tr('الخريطة الاستراتيجية')}</span></button>
         <button onClick={toggle} aria-label={next === 'EN' ? 'English' : 'العربية'}>{next}</button>
         {!mobile && <button onClick={() => dispatch({ type: 'toggleInfo' })} aria-pressed={layout.info} aria-label={tr('لوحة الدولة')}><Icon name="info" /></button>}
       </header>
@@ -257,10 +271,8 @@ export function GameShell({ geography, engine, active, selection, saves, clock, 
       {!mobile && workspace}
 
       <main className="shell__stage" key="stage">
-        <Suspense fallback={<p className="empty">{tr('جارٍ تحميل الخريطة…')}</p>}>
-          <WorldMap controller={controller} config={config} repository={geography} selectedId={selectedId ?? playerId ?? undefined}
-            onFullscreen={typeof document !== 'undefined' && document.fullscreenEnabled ? toggleFullscreen : undefined} />
-        </Suspense>
+        <iframe key={lang} ref={strategicMapFrame} className="shell__map" title={tr('WORLD DOMINION MAP V17 — متزامنة مع المحاكاة')}
+          src={`${import.meta.env.BASE_URL}strategic-map-v17/world-dominion-map.html`} />
         {loaded === 'error' && <p className="shell__alert" role="alert">{tr('تعذّر تحميل بيانات الدول')} <button onClick={() => { setLoaded('loading'); void load(); }}>{tr('إعادة المحاولة')}</button></p>}
         {notice && <p className="shell__alert" role="alert">{tr(notice)} <button onClick={() => setNotice('')}>{tr('إغلاق')}</button></p>}
       </main>
@@ -293,12 +305,7 @@ export function GameShell({ geography, engine, active, selection, saves, clock, 
         {tab('map', 'الخريطة', 'globe')}{tab('menu', 'الأقسام', 'list')}{tab('section', 'الإدارة', 'bank')}{tab('country', 'الدولة', 'info')}{tab('events', 'الأحداث', 'alert', unread)}
       </nav>}
 
-      {strategicMapOpen && <div className="strategic-map-overlay" role="dialog" aria-modal="true" aria-label={tr('الخريطة الاستراتيجية')}>
-        <div className="strategic-map-overlay__bar"><strong>WORLD DOMINION — MAP V17</strong><button onClick={() => setStrategicMapOpen(false)}>{tr('إغلاق الخريطة')}</button></div>
-        <iframe ref={strategicMapFrame} title={tr('WORLD DOMINION MAP V17 — متزامنة مع المحاكاة')} src="/strategic-map-v17/world-dominion-map.html" loading="lazy" />
-      </div>}
 
-      {pending && <ConfirmDialog country={pending} onConfirm={confirm} onCancel={() => setPendingId(undefined)} />}
     </div>
   );
 }
