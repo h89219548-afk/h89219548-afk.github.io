@@ -73,12 +73,8 @@ const land = () => js(`(() => { const c = ${mapDoc}?.querySelector('canvas'); if
   const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let land = 0, all = 0;
   for (let i = 0; i < d.length; i += 4 * 97) { all++; if (Math.abs(d[i] - 10) + Math.abs(d[i + 1] - 18) + Math.abs(d[i + 2] - 34) > 24) land++; }
   return Math.round(100 * land / all); })()`);
-// A real Android touch, so the test goes through the same path as a finger. 128px is the status bar above the WebView.
-const tap = async (fx, fy) => {
-  const p = await js(`(() => { const f = document.querySelector('.shell__map').getBoundingClientRect(), r = ${mapDoc}.querySelector('main').getBoundingClientRect();
-    return { x: (f.left + r.left + r.width * ${fx}) * devicePixelRatio, y: (f.top + r.top + r.height * ${fy}) * devicePixelRatio }; })()`);
-  sh(`adb shell input tap ${Math.round(p.x)} ${Math.round(p.y + 128)}`);
-};
+// A real Android touch at screen pixels, so the test goes through the same path as a finger.
+const tap = (x, y) => sh(`adb shell input tap ${x} ${y}`);
 const countryTitle = () => js(`document.querySelector('.countries h2')?.innerText.trim() ?? ''`);
 await step('V17 is the main map and paints land', async () => {
   const started = Date.now();
@@ -109,7 +105,7 @@ await step('tapping the map selects a country', async () => {
   need(await land() >= 10, 'map blank after focusing Algeria');
   const names = [];
   await js(`window.__taps = []; addEventListener('message', (e) => { if (e.data?.type === 'WD_MAP_SELECT') window.__taps.push(e.data.code); })`);
-  for (const [fx, fy] of [[0.5, 0.5], [0.5, 0.68], [0.75, 0.55]]) {
+  for (const [fx, fy] of [[785, 1345], [975, 1180], [630, 1470]]) {
     await tap(fx, fy); await sleep(3000);
     report.push(`INFO tap ${fx},${fy}: map says "${await js(`${mapDoc}.querySelector('#info').innerText.slice(0, 80)`)}", game received ${await js('window.__taps.join()')}`);
     await clickText('.shell__bottom button', 'الدولة'); await sleep(1000);
