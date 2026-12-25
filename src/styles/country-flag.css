@@ -1,0 +1,40 @@
+.wd-country-flag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+  vertical-align: middle;
+}
+
+.wd-country-flag .fi {
+  display: inline-block;
+  flex: 0 0 auto;
+  width: 1.5rem;
+  height: 1.125rem;
+  border-radius: 2px;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 14%);
+}
+
+.wd-country-flag__fallback {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 1.5rem;
+  height: 1.125rem;
+  border-radius: 2px;
+  color: #d7dbe2;
+  background: #343b46;
+  font: 600 0.6rem/1 sans-serif;
+}
+
+.wd-country-flag__name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.countrySelect { display: block; margin-block: 4px; }
+.countrySelect__list { max-height: 16rem; overflow: auto; border: 1px solid var(--line); border-radius: 8px; padding: 4px; }
+.countrySelect__list > button { display: flex; gap: .5rem; align-items: center; width: 100%; margin-inline: 0; text-align: start; }

@@ -1,0 +1,39 @@
+feature_id,city_name,countryId,issue
+CITY-00357,Mariehamn,ALD,countryId missing in country database
+CITY-00508,Laascaanood,SOL,countryId missing in country database
+CITY-00509,Ceerigaabo,SOL,countryId missing in country database
+CITY-00513,Kyrenia,CYN,countryId missing in country database
+CITY-00543,Klaksvík,FRO,countryId missing in country database
+CITY-01783,Famagusta,CYN,countryId missing in country database
+CITY-04792,Capitol Hill,MNP,countryId missing in country database
+CITY-04793,Christiansted,VIR,countryId missing in country database
+CITY-04794,Ponce,PRI,countryId missing in country database
+CITY-04795,Mayagüez,PRI,countryId missing in country database
+CITY-04796,Grytviken,SGS,countryId missing in country database
+CITY-04797,Fox Bay,FLK,countryId missing in country database
+CITY-04798,George Town,CYM,countryId missing in country database
+CITY-04799,Grand Turk,TCA,countryId missing in country database
+CITY-04800,Douglas,IMN,countryId missing in country database
+CITY-04803,Boorama,SOL,countryId missing in country database
+CITY-04804,Burco,SOL,countryId missing in country database
+CITY-04805,Maydh,SOL,countryId missing in country database
+CITY-04808,Willemstad,CUW,countryId missing in country database
+CITY-04809,Oranjestad,ABW,countryId missing in country database
+CITY-04917,Gibraltar,GIB,countryId missing in country database
+CITY-04976,Longyearbyen,SJM,countryId missing in country database
+CITY-05187,Nouméa,NCL,countryId missing in country database
+CITY-05203,Tórshavn,FRO,countryId missing in country database
+CITY-06146,Agana,GUM,countryId missing in country database
+CITY-06147,Arecibo,PRI,countryId missing in country database
+CITY-06155,Macau,MAC,countryId missing in country database
+CITY-06161,Avarua,COK,countryId missing in country database
+CITY-06752,Pago Pago,ASM,countryId missing in country database
+CITY-06757,Berbera,SOL,countryId missing in country database
+CITY-06761,Papeete,PYF,countryId missing in country database
+CITY-07086,San Juan,PRI,countryId missing in country database
+CITY-07087,Stanley,FLK,countryId missing in country database
+CITY-07088,Hamilton,BMU,countryId missing in country database
+CITY-07090,Hargeisa,SOL,countryId missing in country database
+CITY-07285,Hong Kong,HKG,countryId missing in country database
+CITY-07334,Atafu,TKL,countryId missing in country database
+CITY-07335,Alofi,NIU,countryId missing in country database

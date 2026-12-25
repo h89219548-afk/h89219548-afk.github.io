@@ -1,0 +1,6 @@
+modules = ["nodejs-22"]
+run = "npm install && (npm run data || echo DATA-IMPORT-FAILED) && npm run dev"
+
+[[ports]]
+localPort = 5173
+externalPort = 80

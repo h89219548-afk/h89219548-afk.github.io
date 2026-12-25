@@ -1,0 +1,6 @@
+{
+  "appId": "com.worlddominion.sandbox",
+  "appName": "World Dominion",
+  "webDir": "dist",
+  "android": { "adjustMarginsForEdgeToEdge": "force", "backgroundColor": "#0b2230" }
+}

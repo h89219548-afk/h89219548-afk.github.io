@@ -1,0 +1,37 @@
+{
+  "project": "WORLD DOMINION: GLOBAL SANDBOX",
+  "release": "1.2.0-rc.0",
+  "status": "UNFINISHED_RELEASE_CANDIDATE",
+  "baseline_archive": "WORLD-DOMINION-PHASE11-PERFORMANCE-1.1.0.zip",
+  "created_on": "2026-12-25",
+  "verification": {
+    "archive_extraction": "PASS",
+    "typescript_syntax_transpile": "PASS (142 files, 0 syntax diagnostics)",
+    "geojson_json_parse": "PASS (9 datasets)",
+    "geojson_topology": "NOT_VERIFIED",
+    "unit_and_integration_tests": "FAIL / BLOCKED (Vitest unavailable)",
+    "production_build": "FAIL (missing node/vite type definitions)",
+    "browser_and_android": "NOT_VERIFIED",
+    "deployment": "NOT_VERIFIED"
+  },
+  "geography": {
+    "countries_features": 201,
+    "countries_without_iso2": 1,
+    "adm1_features": 54158,
+    "adm1_without_geometry": 202,
+    "adm2_dataset_found": false,
+    "cities": 7342,
+    "airports": 893,
+    "ports": 1081,
+    "power_plants": 34936,
+    "roads": 56600,
+    "railroads": 25413
+  },
+  "reports": [
+    "docs/FINAL_QA_REPORT_AR.md",
+    "docs/KNOWN_ISSUES_AR.md",
+    "docs/DEPLOYMENT_GUIDE_AR.md",
+    "RELEASE_NOTES_AR.md"
+  ],
+  "screenshots": "Existing screenshots retained under docs/screenshots; not freshly captured or re-verified for this release."
+}

@@ -1,0 +1,22 @@
+# Tests run (Chromium; Android is emulated)
+- desktop search: PASS
+- desktop split: PASS
+- desktop undo: PASS
+- desktop redo: PASS
+- desktop persist after reload: PASS
+- desktop no JS errors: PASS
+- android search: PASS
+- android split: PASS
+- android undo: PASS
+- android redo: PASS
+- android persist after reload: PASS
+- android no JS errors: PASS
+- flags: 199/199 SVG decoded; panel flag shown on desktop and emulated Android; map label flags checked by screenshot
+- new tools: [('desktop', 'info', True, 'data', True, 'status', True, 'marks', 2, 'errors', []), ('android', 'info', True, 'data', True, 'status', True, 'marks', 2, 'errors', [])]
+- new tools: [('desktop', 'info', True, 'data', True, 'status', True, 'marks', 2, 'errors', []), ('android', 'info', True, 'data', True, 'status', True, 'marks', 2, 'errors', [])]
+- landscape 844x390: city add True, rename True, delete True, mark delete True, relation saved True, errors []
+- Natural Earth layers, emulated landscape: errors ["Cannot read properties of undefined (reading 'get')"], avg frame while zooming with all layers 53 ms (headless)
+- Natural Earth layers, emulated landscape: errors [], avg frame while zooming with all layers 17 ms (headless)
+- Natural Earth layers, emulated landscape: errors [], avg frame while zooming with all layers 18 ms (headless)
+- Natural Earth layers, emulated landscape: errors [], avg frame while zooming with all layers 24 ms (headless)
+- Natural Earth layers, emulated landscape: errors [], avg frame while zooming with all layers 20 ms (headless)

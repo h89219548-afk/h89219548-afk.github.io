@@ -1,0 +1,22 @@
+/** Sentences the simulation builds from data. Each pattern translates one of them. */
+export const PATTERNS: [RegExp, (parts: string[], tr: (s: string) => string) => string][] = [
+  [/^قرار ميزانية (.+)$/, ([p], tr) => `Budget decision: ${tr(p!)}`],
+  [/^أصبحت الحصة (.+)$/, ([p]) => `New share: ${p}`],
+  [/^إقالة وزير (.+)$/, ([p], tr) => `Dismissal of the ${tr(p!)} minister`],
+  [/^أقيل (.+) والحقيبة شاغرة\.$/, ([p]) => `${p} was dismissed; the post is vacant.`],
+  [/^حجب الثقة بأغلبية (\d+) مقعداً$/, ([p]) => `No confidence, carried by ${p} seats`],
+  [/^(.+) انضم مقابل (\d+) حقيبة\.$/, ([a, n]) => `${a} joined for ${n} ministries.`],
+  [/^(.+) انضم مقابل (\d+) حقيبة وتعهد تشريعي\.$/, ([a, n]) => `${a} joined for ${n} ministries and a legislative pledge.`],
+  [/^(أمين|سارة|كريم|ليلى|ياسين|نور|رامي|هدى|سمير|مريم) (.+)$/, ([a, b], tr) => `${tr(a!)} ${tr(b!)}`],
+  [/^تعديل دستوري: (منح|إلغاء) (.+)$/, ([v, r], tr) => `Constitutional change: ${v === 'منح' ? 'grant' : 'remove'} ${tr(r!)}`],
+  [/^تعديل دستوري: (.+)$/, ([p], tr) => `Constitutional amendment: ${tr(p!)}`],
+  [/^تعهد ائتلافي: (.+)$/, ([p], tr) => `Coalition pledge: ${tr(p!)}`],
+  [/^اكتملت الانتخابات وفاز (.+) بأعلى نتيجة مؤهلة\.$/, ([p]) => `Elections completed. ${p} won with the highest qualifying result.`],
+  [/^ضغط اجتماعي (.+) وموافقة حكومية (.+)$/, ([p, a]) => `Social pressure ${p}, government approval ${a}`],
+  [/^تحقيق في وزارة (.+)$/, ([p], tr) => `Investigation into the ${tr(p!)} ministry`],
+  [/^رد الحكومة: (negotiate|concessions|ignore)$/, ([p]) => `Government response: ${p}`],
+  [/^توتر مع (.+)$/, ([p]) => `Tension with ${p}`],
+  [/^فارق (.+) نقطة وثقة ضعيفة بالمؤسسات$/, ([p]) => `A ${p}-point margin and low trust in institutions`],
+  [/^حكم (القضاء|الاستئناف): (.+)$/, ([k, r], tr) => `${k === 'القضاء' ? 'Court' : 'Appeal'} ruling: ${tr(r!)}`],
+  [/^اقتراح (.+)$/, ([p], tr) => `Propose ${tr(p!)}`],
+];

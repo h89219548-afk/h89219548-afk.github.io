@@ -1,0 +1,7 @@
+{
+  "clock": { "startDate": "2026-01-01", "msPerDay": 1000, "speeds": [1, 2, 5, 10, 25, 50], "maxTicksPerAdvance": 16 },
+  "loop": { "intervalMs": 100, "maxDeltaMs": 1000 },
+  "events": { "maxDepth": 16 },
+  "logging": { "level": "info", "historySize": 200 },
+  "development": { "logTicks": false }
+}

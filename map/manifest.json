@@ -1,0 +1,1602 @@
+[
+ {
+  "countryId": "AFG",
+  "countryName": "Afghanistan",
+  "isoCode": "AF",
+  "flagFilename": "flags/af.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "ATA",
+  "countryName": "Antarctica",
+  "isoCode": "AQ",
+  "flagFilename": "flags/aq.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "AUT",
+  "countryName": "Austria",
+  "isoCode": "AT",
+  "flagFilename": "flags/at.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "BGD",
+  "countryName": "Bangladesh",
+  "isoCode": "BD",
+  "flagFilename": "flags/bd.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "BGR",
+  "countryName": "Bulgaria",
+  "isoCode": "BG",
+  "flagFilename": "flags/bg.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "BHR",
+  "countryName": "Bahrain",
+  "isoCode": "BH",
+  "flagFilename": "flags/bh.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "BIH",
+  "countryName": "Bosnia and Herzegovina",
+  "isoCode": "BA",
+  "flagFilename": "flags/ba.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "BLR",
+  "countryName": "Belarus",
+  "isoCode": "BY",
+  "flagFilename": "flags/by.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "BOL",
+  "countryName": "Bolivia",
+  "isoCode": "BO",
+  "flagFilename": "flags/bo.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "ARG",
+  "countryName": "Argentina",
+  "isoCode": "AR",
+  "flagFilename": "flags/ar.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "BEN",
+  "countryName": "Benin",
+  "isoCode": "BJ",
+  "flagFilename": "flags/bj.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "AUS",
+  "countryName": "Australia",
+  "isoCode": "AU",
+  "flagFilename": "flags/au.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "ALB",
+  "countryName": "Albania",
+  "isoCode": "AL",
+  "flagFilename": "flags/al.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "CHL",
+  "countryName": "Chile",
+  "isoCode": "CL",
+  "flagFilename": "flags/cl.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "BRA",
+  "countryName": "Brazil",
+  "isoCode": "BR",
+  "flagFilename": "flags/br.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "COD",
+  "countryName": "Democratic Republic of the Congo",
+  "isoCode": "CD",
+  "flagFilename": "flags/cd.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "BEL",
+  "countryName": "Belgium",
+  "isoCode": "BE",
+  "flagFilename": "flags/be.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "ESP",
+  "countryName": "Spain",
+  "isoCode": "ES",
+  "flagFilename": "flags/es.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "CYP",
+  "countryName": "Cyprus",
+  "isoCode": "CY",
+  "flagFilename": "flags/cy.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "CHN",
+  "countryName": "China",
+  "isoCode": "CN",
+  "flagFilename": "flags/cn.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "BTN",
+  "countryName": "Bhutan",
+  "isoCode": "BT",
+  "flagFilename": "flags/bt.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "ARM",
+  "countryName": "Armenia",
+  "isoCode": "AM",
+  "flagFilename": "flags/am.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "CHE",
+  "countryName": "Switzerland",
+  "isoCode": "CH",
+  "flagFilename": "flags/ch.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "AGO",
+  "countryName": "Angola",
+  "isoCode": "AO",
+  "flagFilename": "flags/ao.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "BDI",
+  "countryName": "Burundi",
+  "isoCode": "BI",
+  "flagFilename": "flags/bi.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "ATG",
+  "countryName": "Antigua and Barbuda",
+  "isoCode": "AG",
+  "flagFilename": "flags/ag.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "NRU",
+  "countryName": "Nauru",
+  "isoCode": "NR",
+  "flagFilename": "flags/nr.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "AND",
+  "countryName": "Andorra",
+  "isoCode": "AD",
+  "flagFilename": "flags/ad.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "ARE",
+  "countryName": "United Arab Emirates",
+  "isoCode": "AE",
+  "flagFilename": "flags/ae.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "DOM",
+  "countryName": "Dominican Republic",
+  "isoCode": "DO",
+  "flagFilename": "flags/do.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "DZA",
+  "countryName": "Algeria",
+  "isoCode": "DZ",
+  "flagFilename": "flags/dz.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "SVN",
+  "countryName": "Slovenia",
+  "isoCode": "SI",
+  "flagFilename": "flags/si.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "TGO",
+  "countryName": "Togo",
+  "isoCode": "TG",
+  "flagFilename": "flags/tg.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "TJK",
+  "countryName": "Tajikistan",
+  "isoCode": "TJ",
+  "flagFilename": "flags/tj.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "AZE",
+  "countryName": "Azerbaijan",
+  "isoCode": "AZ",
+  "flagFilename": "flags/az.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "COL",
+  "countryName": "Colombia",
+  "isoCode": "CO",
+  "flagFilename": "flags/co.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "VAT",
+  "countryName": "Vatican",
+  "isoCode": "VA",
+  "flagFilename": "flags/va.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "BFA",
+  "countryName": "Burkina Faso",
+  "isoCode": "BF",
+  "flagFilename": "flags/bf.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "NER",
+  "countryName": "Niger",
+  "isoCode": "NE",
+  "flagFilename": "flags/ne.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "BHS",
+  "countryName": "The Bahamas",
+  "isoCode": "BS",
+  "flagFilename": "flags/bs.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "BLZ",
+  "countryName": "Belize",
+  "isoCode": "BZ",
+  "flagFilename": "flags/bz.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "CUB",
+  "countryName": "Cuba",
+  "isoCode": "CU",
+  "flagFilename": "flags/cu.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "JPN",
+  "countryName": "Japan",
+  "isoCode": "JP",
+  "flagFilename": "flags/jp.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "KGZ",
+  "countryName": "Kyrgyzstan",
+  "isoCode": "KG",
+  "flagFilename": "flags/kg.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "KIR",
+  "countryName": "Kiribati",
+  "isoCode": "KI",
+  "flagFilename": "flags/ki.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "LSO",
+  "countryName": "Lesotho",
+  "isoCode": "LS",
+  "flagFilename": "flags/ls.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "PAK",
+  "countryName": "Pakistan",
+  "isoCode": "PK",
+  "flagFilename": "flags/pk.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "PRY",
+  "countryName": "Paraguay",
+  "isoCode": "PY",
+  "flagFilename": "flags/py.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "BWA",
+  "countryName": "Botswana",
+  "isoCode": "BW",
+  "flagFilename": "flags/bw.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "EGY",
+  "countryName": "Egypt",
+  "isoCode": "EG",
+  "flagFilename": "flags/eg.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "DNK",
+  "countryName": "Denmark",
+  "isoCode": "DK",
+  "flagFilename": "flags/dk.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "VNM",
+  "countryName": "Vietnam",
+  "isoCode": "VN",
+  "flagFilename": "flags/vn.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "BRB",
+  "countryName": "Barbados",
+  "isoCode": "BB",
+  "flagFilename": "flags/bb.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "BRN",
+  "countryName": "Brunei",
+  "isoCode": "BN",
+  "flagFilename": "flags/bn.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "CAF",
+  "countryName": "Central African Republic",
+  "isoCode": "CF",
+  "flagFilename": "flags/cf.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "CAN",
+  "countryName": "Canada",
+  "isoCode": "CA",
+  "flagFilename": "flags/ca.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "COG",
+  "countryName": "Republic of the Congo",
+  "isoCode": "CG",
+  "flagFilename": "flags/cg.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "CIV",
+  "countryName": "Ivory Coast",
+  "isoCode": "CI",
+  "flagFilename": "flags/ci.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "CMR",
+  "countryName": "Cameroon",
+  "isoCode": "CM",
+  "flagFilename": "flags/cm.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "COM",
+  "countryName": "Comoros",
+  "isoCode": "KM",
+  "flagFilename": "flags/km.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "ERI",
+  "countryName": "Eritrea",
+  "isoCode": "ER",
+  "flagFilename": "flags/er.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "CPV",
+  "countryName": "Cape Verde",
+  "isoCode": "CV",
+  "flagFilename": "flags/cv.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "ROU",
+  "countryName": "Romania",
+  "isoCode": "RO",
+  "flagFilename": "flags/ro.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "CRI",
+  "countryName": "Costa Rica",
+  "isoCode": "CR",
+  "flagFilename": "flags/cr.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "EST",
+  "countryName": "Estonia",
+  "isoCode": "EE",
+  "flagFilename": "flags/ee.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "ETH",
+  "countryName": "Ethiopia",
+  "isoCode": "ET",
+  "flagFilename": "flags/et.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "YEM",
+  "countryName": "Yemen",
+  "isoCode": "YE",
+  "flagFilename": "flags/ye.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "ZAF",
+  "countryName": "South Africa",
+  "isoCode": "ZA",
+  "flagFilename": "flags/za.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "DMA",
+  "countryName": "Dominica",
+  "isoCode": "DM",
+  "flagFilename": "flags/dm.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "MHL",
+  "countryName": "Marshall Islands",
+  "isoCode": "MH",
+  "flagFilename": "flags/mh.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "MOZ",
+  "countryName": "Mozambique",
+  "isoCode": "MZ",
+  "flagFilename": "flags/mz.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "CZE",
+  "countryName": "Czech Republic",
+  "isoCode": "CZ",
+  "flagFilename": "flags/cz.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "NLD",
+  "countryName": "Netherlands",
+  "isoCode": "NL",
+  "flagFilename": "flags/nl.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "NOR",
+  "countryName": "Norway",
+  "isoCode": "NO",
+  "flagFilename": "flags/no.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "ECU",
+  "countryName": "Ecuador",
+  "isoCode": "EC",
+  "flagFilename": "flags/ec.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "DEU",
+  "countryName": "Germany",
+  "isoCode": "DE",
+  "flagFilename": "flags/de.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "DJI",
+  "countryName": "Djibouti",
+  "isoCode": "DJ",
+  "flagFilename": "flags/dj.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "ISR",
+  "countryName": "Israel",
+  "isoCode": "IL",
+  "flagFilename": "flags/il.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "RUS",
+  "countryName": "Russia",
+  "isoCode": "RU",
+  "flagFilename": "flags/ru.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "NPL",
+  "countryName": "Nepal",
+  "isoCode": "NP",
+  "flagFilename": "flags/np.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "GBR",
+  "countryName": "United Kingdom",
+  "isoCode": "GB",
+  "flagFilename": "flags/gb.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "GHA",
+  "countryName": "Ghana",
+  "isoCode": "GH",
+  "flagFilename": "flags/gh.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "GNQ",
+  "countryName": "Equatorial Guinea",
+  "isoCode": "GQ",
+  "flagFilename": "flags/gq.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "FIN",
+  "countryName": "Finland",
+  "isoCode": "FI",
+  "flagFilename": "flags/fi.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "GRC",
+  "countryName": "Greece",
+  "isoCode": "GR",
+  "flagFilename": "flags/gr.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "FJI",
+  "countryName": "Fiji",
+  "isoCode": "FJ",
+  "flagFilename": "flags/fj.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "GAB",
+  "countryName": "Gabon",
+  "isoCode": "GA",
+  "flagFilename": "flags/ga.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "FRA",
+  "countryName": "France",
+  "isoCode": "FR",
+  "flagFilename": "flags/fr.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "ITA",
+  "countryName": "Italy",
+  "isoCode": "IT",
+  "flagFilename": "flags/it.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "LTU",
+  "countryName": "Lithuania",
+  "isoCode": "LT",
+  "flagFilename": "flags/lt.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "FSM",
+  "countryName": "Federated States of Micronesia",
+  "isoCode": "FM",
+  "flagFilename": "flags/fm.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "GTM",
+  "countryName": "Guatemala",
+  "isoCode": "GT",
+  "flagFilename": "flags/gt.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "JAM",
+  "countryName": "Jamaica",
+  "isoCode": "JM",
+  "flagFilename": "flags/jm.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "MEX",
+  "countryName": "Mexico",
+  "isoCode": "MX",
+  "flagFilename": "flags/mx.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "KWT",
+  "countryName": "Kuwait",
+  "isoCode": "KW",
+  "flagFilename": "flags/kw.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "GEO",
+  "countryName": "Georgia",
+  "isoCode": "GE",
+  "flagFilename": "flags/ge.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "KHM",
+  "countryName": "Cambodia",
+  "isoCode": "KH",
+  "flagFilename": "flags/kh.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "HND",
+  "countryName": "Honduras",
+  "isoCode": "HN",
+  "flagFilename": "flags/hn.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "LVA",
+  "countryName": "Latvia",
+  "isoCode": "LV",
+  "flagFilename": "flags/lv.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "MMR",
+  "countryName": "Myanmar",
+  "isoCode": "MM",
+  "flagFilename": "flags/mm.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "MKD",
+  "countryName": "Macedonia",
+  "isoCode": "MK",
+  "flagFilename": "flags/mk.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "HRV",
+  "countryName": "Croatia",
+  "isoCode": "HR",
+  "flagFilename": "flags/hr.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "LUX",
+  "countryName": "Luxembourg",
+  "isoCode": "LU",
+  "flagFilename": "flags/lu.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "IRN",
+  "countryName": "Iran",
+  "isoCode": "IR",
+  "flagFilename": "flags/ir.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "HUN",
+  "countryName": "Hungary",
+  "isoCode": "HU",
+  "flagFilename": "flags/hu.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "IDN",
+  "countryName": "Indonesia",
+  "isoCode": "ID",
+  "flagFilename": "flags/id.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "GMB",
+  "countryName": "Gambia",
+  "isoCode": "GM",
+  "flagFilename": "flags/gm.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "GNB",
+  "countryName": "Guinea Bissau",
+  "isoCode": "GW",
+  "flagFilename": "flags/gw.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "LCA",
+  "countryName": "Saint Lucia",
+  "isoCode": "LC",
+  "flagFilename": "flags/lc.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "GRD",
+  "countryName": "Grenada",
+  "isoCode": "GD",
+  "flagFilename": "flags/gd.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "GRL",
+  "countryName": "Greenland",
+  "isoCode": "GL",
+  "flagFilename": "flags/gl.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "GIN",
+  "countryName": "Guinea",
+  "isoCode": "GN",
+  "flagFilename": "flags/gn.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "JOR",
+  "countryName": "Jordan",
+  "isoCode": "JO",
+  "flagFilename": "flags/jo.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "KOR",
+  "countryName": "South Korea",
+  "isoCode": "KR",
+  "flagFilename": "flags/kr.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "GUY",
+  "countryName": "Guyana",
+  "isoCode": "GY",
+  "flagFilename": "flags/gy.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "KEN",
+  "countryName": "Kenya",
+  "isoCode": "KE",
+  "flagFilename": "flags/ke.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "MNG",
+  "countryName": "Mongolia",
+  "isoCode": "MN",
+  "flagFilename": "flags/mn.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "MRT",
+  "countryName": "Mauritania",
+  "isoCode": "MR",
+  "flagFilename": "flags/mr.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "HTI",
+  "countryName": "Haiti",
+  "isoCode": "HT",
+  "flagFilename": "flags/ht.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "IND",
+  "countryName": "India",
+  "isoCode": "IN",
+  "flagFilename": "flags/in.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "IRL",
+  "countryName": "Ireland",
+  "isoCode": "IE",
+  "flagFilename": "flags/ie.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "ISL",
+  "countryName": "Iceland",
+  "isoCode": "IS",
+  "flagFilename": "flags/is.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "IRQ",
+  "countryName": "Iraq",
+  "isoCode": "IQ",
+  "flagFilename": "flags/iq.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "LAO",
+  "countryName": "Laos",
+  "isoCode": "LA",
+  "flagFilename": "flags/la.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "NGA",
+  "countryName": "Nigeria",
+  "isoCode": "NG",
+  "flagFilename": "flags/ng.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "LBN",
+  "countryName": "Lebanon",
+  "isoCode": "LB",
+  "flagFilename": "flags/lb.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "MDV",
+  "countryName": "Maldives",
+  "isoCode": "MV",
+  "flagFilename": "flags/mv.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "LBR",
+  "countryName": "Liberia",
+  "isoCode": "LR",
+  "flagFilename": "flags/lr.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "KAZ",
+  "countryName": "Kazakhstan",
+  "isoCode": "KZ",
+  "flagFilename": "flags/kz.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "LKA",
+  "countryName": "Sri Lanka",
+  "isoCode": "LK",
+  "flagFilename": "flags/lk.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "KNA",
+  "countryName": "Saint Kitts and Nevis",
+  "isoCode": "KN",
+  "flagFilename": "flags/kn.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "MDG",
+  "countryName": "Madagascar",
+  "isoCode": "MG",
+  "flagFilename": "flags/mg.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "TWN",
+  "countryName": "Taiwan",
+  "isoCode": "TW",
+  "flagFilename": "flags/tw.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "LBY",
+  "countryName": "Libya",
+  "isoCode": "LY",
+  "flagFilename": "flags/ly.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "LIE",
+  "countryName": "Liechtenstein",
+  "isoCode": "LI",
+  "flagFilename": "flags/li.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "MWI",
+  "countryName": "Malawi",
+  "isoCode": "MW",
+  "flagFilename": "flags/mw.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "MYS",
+  "countryName": "Malaysia",
+  "isoCode": "MY",
+  "flagFilename": "flags/my.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "MCO",
+  "countryName": "Monaco",
+  "isoCode": "MC",
+  "flagFilename": "flags/mc.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "MAR",
+  "countryName": "Morocco",
+  "isoCode": "MA",
+  "flagFilename": "flags/ma.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "VCT",
+  "countryName": "Saint Vincent and the Grenadines",
+  "isoCode": "VC",
+  "flagFilename": "flags/vc.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "PRT",
+  "countryName": "Portugal",
+  "isoCode": "PT",
+  "flagFilename": "flags/pt.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "MDA",
+  "countryName": "Moldova",
+  "isoCode": "MD",
+  "flagFilename": "flags/md.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "MLI",
+  "countryName": "Mali",
+  "isoCode": "ML",
+  "flagFilename": "flags/ml.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "MNE",
+  "countryName": "Montenegro",
+  "isoCode": "ME",
+  "flagFilename": "flags/me.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "MLT",
+  "countryName": "Malta",
+  "isoCode": "MT",
+  "flagFilename": "flags/mt.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "NAM",
+  "countryName": "Namibia",
+  "isoCode": "NA",
+  "flagFilename": "flags/na.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "NIC",
+  "countryName": "Nicaragua",
+  "isoCode": "NI",
+  "flagFilename": "flags/ni.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "PAN",
+  "countryName": "Panama",
+  "isoCode": "PA",
+  "flagFilename": "flags/pa.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "PHL",
+  "countryName": "Philippines",
+  "isoCode": "PH",
+  "flagFilename": "flags/ph.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "PRK",
+  "countryName": "North Korea",
+  "isoCode": "KP",
+  "flagFilename": "flags/kp.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "MUS",
+  "countryName": "Mauritius",
+  "isoCode": "MU",
+  "flagFilename": "flags/mu.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "NZL",
+  "countryName": "New Zealand",
+  "isoCode": "NZ",
+  "flagFilename": "flags/nz.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "SEN",
+  "countryName": "Senegal",
+  "isoCode": "SN",
+  "flagFilename": "flags/sn.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "OMN",
+  "countryName": "Oman",
+  "isoCode": "OM",
+  "flagFilename": "flags/om.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "SOM",
+  "countryName": "Somalia",
+  "isoCode": "SO",
+  "flagFilename": "flags/so.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "SLV",
+  "countryName": "El Salvador",
+  "isoCode": "SV",
+  "flagFilename": "flags/sv.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "SUR",
+  "countryName": "Suriname",
+  "isoCode": "SR",
+  "flagFilename": "flags/sr.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "POL",
+  "countryName": "Poland",
+  "isoCode": "PL",
+  "flagFilename": "flags/pl.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "SWE",
+  "countryName": "Sweden",
+  "isoCode": "SE",
+  "flagFilename": "flags/se.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "TUR",
+  "countryName": "Turkey",
+  "isoCode": "TR",
+  "flagFilename": "flags/tr.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "PER",
+  "countryName": "Peru",
+  "isoCode": "PE",
+  "flagFilename": "flags/pe.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "PNG",
+  "countryName": "Papua New Guinea",
+  "isoCode": "PG",
+  "flagFilename": "flags/pg.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "PLW",
+  "countryName": "Palau",
+  "isoCode": "PW",
+  "flagFilename": "flags/pw.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "QAT",
+  "countryName": "Qatar",
+  "isoCode": "QA",
+  "flagFilename": "flags/qa.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "SDN",
+  "countryName": "Sudan",
+  "isoCode": "SD",
+  "flagFilename": "flags/sd.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "SRB",
+  "countryName": "Republic of Serbia",
+  "isoCode": "RS",
+  "flagFilename": "flags/rs.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "SWZ",
+  "countryName": "Swaziland",
+  "isoCode": "SZ",
+  "flagFilename": "flags/sz.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "THA",
+  "countryName": "Thailand",
+  "isoCode": "TH",
+  "flagFilename": "flags/th.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "SLB",
+  "countryName": "Solomon Islands",
+  "isoCode": "SB",
+  "flagFilename": "flags/sb.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "SAU",
+  "countryName": "Saudi Arabia",
+  "isoCode": "SA",
+  "flagFilename": "flags/sa.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "SMR",
+  "countryName": "San Marino",
+  "isoCode": "SM",
+  "flagFilename": "flags/sm.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "TUN",
+  "countryName": "Tunisia",
+  "isoCode": "TN",
+  "flagFilename": "flags/tn.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "SVK",
+  "countryName": "Slovakia",
+  "isoCode": "SK",
+  "flagFilename": "flags/sk.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "SGP",
+  "countryName": "Singapore",
+  "isoCode": "SG",
+  "flagFilename": "flags/sg.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "RWA",
+  "countryName": "Rwanda",
+  "isoCode": "RW",
+  "flagFilename": "flags/rw.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "UZB",
+  "countryName": "Uzbekistan",
+  "isoCode": "UZ",
+  "flagFilename": "flags/uz.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "VEN",
+  "countryName": "Venezuela",
+  "isoCode": "VE",
+  "flagFilename": "flags/ve.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "SLE",
+  "countryName": "Sierra Leone",
+  "isoCode": "SL",
+  "flagFilename": "flags/sl.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "SYC",
+  "countryName": "Seychelles",
+  "isoCode": "SC",
+  "flagFilename": "flags/sc.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "SYR",
+  "countryName": "Syria",
+  "isoCode": "SY",
+  "flagFilename": "flags/sy.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "SSD",
+  "countryName": "S. Sudan",
+  "isoCode": "SS",
+  "flagFilename": "flags/ss.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "STP",
+  "countryName": "Sao Tome and Principe",
+  "isoCode": "ST",
+  "flagFilename": "flags/st.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "TCD",
+  "countryName": "Chad",
+  "isoCode": "TD",
+  "flagFilename": "flags/td.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "TLS",
+  "countryName": "East Timor",
+  "isoCode": "TL",
+  "flagFilename": "flags/tl.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "TON",
+  "countryName": "Tonga",
+  "isoCode": "TO",
+  "flagFilename": "flags/to.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "TTO",
+  "countryName": "Trinidad and Tobago",
+  "isoCode": "TT",
+  "flagFilename": "flags/tt.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "TKM",
+  "countryName": "Turkmenistan",
+  "isoCode": "TM",
+  "flagFilename": "flags/tm.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "XKX",
+  "countryName": "Kosovo",
+  "isoCode": "XK",
+  "flagFilename": "flags/xk.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "UGA",
+  "countryName": "Uganda",
+  "isoCode": "UG",
+  "flagFilename": "flags/ug.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "UKR",
+  "countryName": "Ukraine",
+  "isoCode": "UA",
+  "flagFilename": "flags/ua.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "USA",
+  "countryName": "United States of America",
+  "isoCode": "US",
+  "flagFilename": "flags/us.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "ZWE",
+  "countryName": "Zimbabwe",
+  "isoCode": "ZW",
+  "flagFilename": "flags/zw.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "TZA",
+  "countryName": "United Republic of Tanzania",
+  "isoCode": "TZ",
+  "flagFilename": "flags/tz.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "TUV",
+  "countryName": "Tuvalu",
+  "isoCode": "TV",
+  "flagFilename": "flags/tv.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "URY",
+  "countryName": "Uruguay",
+  "isoCode": "UY",
+  "flagFilename": "flags/uy.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "WSM",
+  "countryName": "Samoa",
+  "isoCode": "WS",
+  "flagFilename": "flags/ws.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "VUT",
+  "countryName": "Vanuatu",
+  "isoCode": "VU",
+  "flagFilename": "flags/vu.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "ZMB",
+  "countryName": "Zambia",
+  "isoCode": "ZM",
+  "flagFilename": "flags/zm.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ },
+ {
+  "countryId": "DSP",
+  "countryName": "Disputed",
+  "isoCode": null,
+  "flagFilename": null,
+  "flagFormat": null,
+  "status": "pending_download"
+ },
+ {
+  "countryId": "ESH",
+  "countryName": "Western Sahara",
+  "isoCode": "EH",
+  "flagFilename": "flags/eh.svg",
+  "flagFormat": "SVG",
+  "status": "included"
+ }
+]

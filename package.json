@@ -1,0 +1,41 @@
+{
+  "name": "world-dominion",
+  "private": true,
+  "version": "1.2.0-rc.0",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "vite",
+    "data": "node scripts/fetch-data.mjs",
+    "demographics": "node scripts/fetch-demographics.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "build": "npm run typecheck && vite build",
+    "preview": "vite preview",
+    "scenario:resources": "python3 scripts/build-resource-scenarios.py",
+    "scenario:demographics": "python3 scripts/build-demographic-scenarios.py",
+    "android:web": "VITE_OFFLINE_MAP=1 vite build && node android-build/prepare.mjs"
+  },
+  "dependencies": {
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "maplibre-gl": "4.7.1",
+    "flag-icons": "7.2.3",
+    "@capacitor/android": "^7.0.0",
+    "@capacitor/app": "^7.0.0",
+    "@capacitor/core": "^7.0.0",
+    "@mapbox/mapbox-gl-rtl-text": "0.2.3"
+  },
+  "devDependencies": {
+    "@types/node": "22.10.2",
+    "@types/react": "18.3.12",
+    "@types/react-dom": "18.3.1",
+    "@vitejs/plugin-react": "4.3.4",
+    "typescript": "5.6.3",
+    "vite": "6.4.1",
+    "vitest": "3.2.4",
+    "@capacitor/cli": "^7.0.0"
+  }
+}

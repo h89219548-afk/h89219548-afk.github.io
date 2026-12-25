@@ -1,0 +1,66 @@
+name: android
+on:
+  push:
+    branches: [android]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: android
+  cancel-in-progress: true
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - name: Build
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p results
+          step() { local name=$1; shift; echo "== $name"; if "$@" 2>&1 | tee results/$name.log; then echo "PASS $name" >> results/build.txt; else echo "FAIL $name" >> results/build.txt; return 1; fi; }
+          step install npm install --no-audit --no-fund
+          node scripts/fetch-demographics.mjs || true
+          step typecheck npm run typecheck
+          step test npx vitest run
+          step data npm run data
+          step web npm run android:web
+          step cap-add npx cap add android
+          step cap-sync npx cap sync android
+      - uses: actions/cache@v4
+        with: { path: ~/.android/debug.keystore, key: wd-debug-keystore-v1 }
+      - name: APK
+        shell: bash
+        run: |
+          set -o pipefail
+          cd android && ./gradlew assembleDebug --no-daemon 2>&1 | tee ../results/gradle.log
+          cd .. && cp android/app/build/outputs/apk/debug/app-debug.apk results/WORLD-DOMINION.apk
+          echo "PASS gradle assembleDebug" >> results/build.txt
+          sha256sum results/WORLD-DOMINION.apk > results/sha256.txt
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Test on emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          profile: pixel_6
+          script: |
+            adb install results/WORLD-DOMINION.apk
+            node android-build/e2e.mjs
+      - name: Publish results
+        if: always()
+        shell: bash
+        run: |
+          cp package-lock.json results/ || true
+          [ -d android ] && tar -czf results/android-project.tar.gz --exclude=android/.gradle --exclude='*/build' --exclude='android/app/src/main/assets/public' android
+          cd results && git init -q -b android-results && git add -A
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "results of $GITHUB_SHA run $GITHUB_RUN_ID"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" android-results
