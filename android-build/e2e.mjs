@@ -113,7 +113,19 @@ await step('back button closes the panel', async () => {
 await step('strategic map V17 opens offline', async () => {
   await js(`document.querySelector('.shell__top button[title*="V17"]').click()`);
   need(await until(`!!document.querySelector('.strategic-map-overlay iframe')?.contentDocument?.querySelector('canvas, svg')`, 90), 'V17 did not draw');
-  await sleep(10000);
+});
+await step('V17 paints the land', async () => {
+  // Share of the canvas that is not the sea colour, sampled over time: proves the land is actually painted.
+  const land = () => js(`(() => { const w = document.querySelector('.strategic-map-overlay iframe').contentWindow, c = w.document.querySelector('canvas');
+    const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let land = 0, all = 0;
+    for (let i = 0; i < d.length; i += 4 * 97) { all++; if (Math.abs(d[i] - 10) + Math.abs(d[i + 1] - 18) + Math.abs(d[i + 2] - 34) > 24) land++; }
+    return Math.round(100 * land / all); })()`);
+  const samples = [];
+  for (const wait of [10, 30, 60]) { await sleep(wait * 1000); samples.push(await land()); shot(`v17-${samples.length}`); }
+  await js(`document.querySelector('.strategic-map-overlay iframe').contentDocument.querySelector('#zi').click()`);
+  await sleep(15000); samples.push(await land()); shot('v17-zoomed');
+  report.push(`INFO V17 land pixels % at 10s, 40s, 100s, after zoom: ${samples.join(', ')}`);
+  need(samples.at(-2) >= 10, `land not painted (${samples.join(', ')})`);
 });
 await step('process still alive, no crash', async () => {
   need(sh(`adb shell pidof ${APP}`).trim(), 'app process gone');
